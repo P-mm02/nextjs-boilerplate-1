@@ -1,5 +1,5 @@
 // src/app/layout.tsx
-import './globals.css'
+import '@/styles/globals.css'
 import { Theme } from '@/lib/config'
 
 export default function RootLayout({

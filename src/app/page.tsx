@@ -1,95 +1,132 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+'use client'
 
-export default function Home() {
+import Image from 'next/image'
+import Link from 'next/link'
+import { Brand } from '@/lib/config'
+import './page.css'
+
+export default function HomePage() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>src/app/page.tsx</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <>
+      {/* Hero Section */}
+      <section className="hero">
+        <h1 className="section-title-en">{Brand.NAME}</h1>
+        <h2 className="section-title-th">{Brand.TAGLINE}</h2>
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
+        <p className="hero-subtitle">
+          Build modern, fast, and reliable web applications with a reusable
+          Next.js boilerplate. Configure branding and ship to production in
+          days—not weeks.
+        </p>
+
+        <div className="hero-actions">
+          <Link href="/contact" className="btn-primary">
+            Get Started
+          </Link>
+          <Link href="/services" className="btn-secondary">
+            See Services
+          </Link>
         </div>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+
+        <div className="hero-image">
           <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+            src="/brand/hero.png"
+            alt={`${Brand.NAME} Hero`}
+            fill
+            priority
+            sizes="(max-width: 1040px) 100vw, 1040px"
+            className="hero-img"
           />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="features">
+        <h3 className="features-title">Features for Fast Delivery</h3>
+        <div className="features-grid">
+          {[
+            {
+              title: 'Config-Driven Branding',
+              detail:
+                'Change brand name, colors, and assets via environment variables—no code rewrite.',
+            },
+            {
+              title: 'Production-Ready Structure',
+              detail:
+                'Clean App Router setup, types, SEO defaults, and integration placeholders.',
+            },
+            {
+              title: 'Bilingual Friendly',
+              detail:
+                'Thai/English typography ready (Prompt + Noto Sans Thai + Playfair for headings).',
+            },
+            {
+              title: 'Netlify-Native',
+              detail:
+                'Set NEXT_PUBLIC_* on Netlify and deploy. No interactive scripts needed.',
+            },
+            {
+              title: 'Composable Blocks',
+              detail:
+                'Add/replace page sections (Hero, Features, CTA) without touching core styles.',
+            },
+            {
+              title: 'Scalable Patterns',
+              detail:
+                'Use generic naming and routes so every new client starts from the same base.',
+            },
+          ].map((f, i) => (
+            <article key={i} className="feature-card">
+              <h4>{f.title}</h4>
+              <p>{f.detail}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="cta">
+        <div className="cta-box">
+          <h3>Ready to build with {Brand.NAME}?</h3>
+          <p>
+            Start with a solid boilerplate, tweak the config, and launch to
+            Netlify.
+          </p>
+          <div className="cta-actions">
+            <Link href="/contact" className="btn-primary">
+              Contact Us
+            </Link>
+            <Link href="/about" className="btn-secondary">
+              Learn More
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="footer">
+        <div className="footer-grid">
+          <div>
+            <strong>{Brand.NAME}</strong>
+            <span>{Brand.TAGLINE}</span>
+          </div>
+          <div>
+            <strong>Links</strong>
+            <nav>
+              <Link href="/">Home</Link>
+              <Link href="/services">Services</Link>
+              <Link href="/about">About</Link>
+              <Link href="/contact">Contact</Link>
+            </nav>
+          </div>
+          <div>
+            <strong>Get in touch</strong>
+            <p>
+              Email: <a href="mailto:hello@example.com">hello@example.com</a>
+            </p>
+          </div>
+        </div>
       </footer>
-    </div>
-  );
+    </>
+  )
 }

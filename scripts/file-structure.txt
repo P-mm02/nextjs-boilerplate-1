@@ -1,0 +1,40 @@
+📄 .gitignore
+📁 .netlify
+  📁 blobs-serve
+  📁 functions-internal
+  📁 plugins
+    📄 package-lock.json
+    📄 package.json
+  📄 state.json
+  📁 v1
+    📁 functions
+📄 next-env.d.ts
+📄 next.config.ts
+📄 package-lock.json
+📄 package.json
+📁 public
+  📄 file.svg
+  📄 globe.svg
+  📄 next.svg
+  📄 vercel.svg
+  📄 window.svg
+📄 README.md
+📁 scripts
+  📄 generate-tree.js
+📁 src
+  📁 app
+    📄 favicon.ico
+    📄 layout.tsx
+    📄 page.css
+    📄 page.tsx
+    📁 types
+  📁 components
+    📁 blocks
+    📁 layout
+    📁 primitives
+  📁 lib
+    📄 config.ts
+  📁 styles
+    📄 globals.css
+    📄 tokens.css
+📄 tsconfig.json
