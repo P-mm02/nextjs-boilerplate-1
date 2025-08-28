@@ -1,0 +1,7 @@
+:root {
+  --color-primary: #0A84FF;
+  --color-bg: #fff;
+  --color-fg: #111;
+  --radius-lg: 12px;
+  --shadow-1: 0 4px 16px rgba(0,0,0,.1);
+}
